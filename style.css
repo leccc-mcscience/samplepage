@@ -136,7 +136,7 @@ div.allcontbox{
 }
 
 div#firstpage div.allcontbox{
-    background: #4a6180;
+    background: #0070c0;
     background-size: cover;
 }
 
@@ -144,21 +144,21 @@ div#firstpage div.allcontbox{
 /*두번째 페이지*/
 
 div#secondpage{
-    background-color: #412364;
+    background-color: #00b050;
 }
 
 
 /*세번째 페이지*/
 div#thirdpage div.allcontbox{
     /* height: calc(var(--vh, 1vh) * 100); */
-    background: #5f2433;
+    background: #e97132;
     color: #fff;
     
 }
 
   /*네번째 페이지*/
 div#fourthpage{
-    background-color: #3e4e2f;
+    background-color: #7030a0;
 }
 
 div#fourthpage div.allcontbox{
