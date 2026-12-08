@@ -1,4 +1,4 @@
-@charset "uft-8";
+@charset "utf-8";
 
 @import url('https://fonts.cdnfonts.com/css/irina');
 
@@ -54,7 +54,7 @@ html, body {
 
 .wrap {
     width: 100%;
-    height: calc(var(--svh, 1svh) * 100);
+    height: calc(var(--vh, 1vh) * 100);
     
     scroll-snap-type: y mandatory;
 }
@@ -62,14 +62,14 @@ html, body {
 .container {
     scroll-snap-align: center; 
     width: 100%;
-    height: calc(var(--svh, 1svh) * 100); 
+    height: calc(var(--vh, 1vh) * 100); 
     box-sizing: border-box;
     overflow: hidden;
 }
 
 div.allcontbox {
     width: 100%;
-    min-height: calc(var(--svh, 1svh) * 100); /* 최소 높이 추가 */
+    min-height: calc(var(--vh, 1vh) * 100); /* 최소 높이 추가 */
     position: relative;
 }
 
@@ -150,7 +150,7 @@ div#secondpage{
 
 /*세번째 페이지*/
 div#thirdpage div.allcontbox{
-    /* height: calc(var(--svh, 1svh) * 100); */
+    /* height: calc(var(--vh, 1vh) * 100); */
     background: #5f2433;
     color: #fff;
     
@@ -162,35 +162,40 @@ div#fourthpage{
 }
 
 div#fourthpage div.allcontbox{
-    height: 100svh;
     color: #fff;
 
 }
 /*반응형*/
-/* PC에서 풀페이지 스크린 모드 적용 */
-@media (min-width: 549px) {
+/* 태블릿과 PC: .wrap에서 페이지 단위 스크롤 처리 */
+@media (min-width: 550px) {
     html, body {
-        scroll-snap-type: y mandatory;
+        overflow: hidden;
     }
 
     .wrap {
-        width: 100%;
         height: calc(var(--vh, 1vh) * 100);
-        
+        overflow-x: hidden;
+        overflow-y: auto;
         scroll-snap-type: y mandatory;
     }
 
+    /* 한 화면을 넘는 내용은 섹션 높이를 늘려 자연스럽게 스크롤 */
     .container {
-        scroll-snap-align: center;
-        width: 100%;
-        height: calc(var(--vh, 1vh) * 100);
-        box-sizing: border-box;
+        height: auto;
+        min-height: calc(var(--vh, 1vh) * 100);
+        overflow: visible;
+        scroll-snap-align: start;
     }
 
     div.allcontbox {
-        width: 100%;
-        height: calc(var(--vh, 1vh) * 100);
-        position: relative;
+        height: auto;
+        min-height: calc(var(--vh, 1vh) * 100);
+        display: flow-root;
+    }
+
+    p.sampletxt {
+        height: auto;
+        min-height: calc(var(--vh, 1vh) * 100);
     }
 }
 
@@ -216,7 +221,7 @@ div#fourthpage div.allcontbox{
 
 
         div#firstpage div.allcontbox {
-            height: calc(var(--svh, 1svh) * 100);
+            height: calc(var(--vh, 1vh) * 100);
             overflow: hidden;
         }
     
@@ -251,132 +256,3 @@ div#secondpage{
 
 
 }
-
-
-@media (min-width: 550px) and (max-width: 767px){
-    .wrap {
-        height: auto;
-        overflow-y: auto; 
-        scroll-snap-type: none;
-    }
-
-    .container {
-        height: auto; /* 자동 높이 */
-        scroll-snap-align: none; /* 스냅 정렬 해제 */
-    }
-
-        div#firstpage div.allcontbox {
-            height: calc(var(--svh, 1svh) * 100);
-            overflow: hidden;
-        }
-    
-        div#secondpage .allcontbox,
-        div#thirdpage div.allcontbox,
-        div#fourthpage div.allcontbox{
-            height: fit-content;
-        }
-
-
- /*첫번째 페이지*/
- .container{
-    width: 100%;
-    overflow: hidden;
-}
-
-div#firstpage div.allcontbox{
-    width: 100%;
-}
-
-/*두번째페이지*/
-div#secondpage{
-    height: auto;
-}
-
-}
-
-@media (min-width: 768px) and (max-width: 991px) {
-    /*태블릿 세로*/
-
-    .wrap {
-        height: auto;
-        overflow-y: auto; 
-        scroll-snap-type: none;
-    }
-
-    .container {
-        height: auto; /* 자동 높이 */
-        scroll-snap-align: none; /* 스냅 정렬 해제 */
-    }
-
-        div#firstpage div.allcontbox {
-            height: calc(var(--svh, 1svh) * 100);
-            overflow: hidden;
-        }
-    
-        div#secondpage .allcontbox,
-        div#thirdpage div.allcontbox,
-        div#fourthpage div.allcontbox{
-            height: fit-content;
-        }
-
-}
-
-@media (min-width: 992px) and (max-width: 1199px) {
-    /*태블릿 가로*/
-
-    .wrap {
-        height: auto;
-        overflow-y: auto; 
-        scroll-snap-type: none;
-    }
-
-    .container {
-        height: auto; /* 자동 높이 */
-        scroll-snap-align: none; /* 스냅 정렬 해제 */
-    }
-
-        div#firstpage div.allcontbox {
-            height: calc(var(--svh, 1svh) * 100);
-            overflow: hidden;
-        }
-    
-        div#secondpage .allcontbox,
-        div#thirdpage div.allcontbox,
-        div#fourthpage div.allcontbox{
-            height: fit-content;
-        }
-
-}
-
-
-
-@media (min-width: 1200px) and (max-width: 1919px) {
-    /*데스크탑 일반*/
-
-
-    .wrap {
-        height: auto;
-        overflow-y: auto; 
-        scroll-snap-type: none;
-    }
-
-    .container {
-        height: auto; /* 자동 높이 */
-        scroll-snap-align: none; /* 스냅 정렬 해제 */
-    }
-
-        div#firstpage div.allcontbox {
-            height: calc(var(--svh, 1svh) * 100);
-            overflow: hidden;
-        }
-    
-        div#secondpage .allcontbox,
-        div#thirdpage div.allcontbox,
-        div#fourthpage div.allcontbox{
-            height: fit-content;
-        }
-
-   
-
-}
-
